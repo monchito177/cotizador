@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  @media print {
+    body { background:#fff !important; }
+    .no-print { display:none !important; }
+    .page { box-shadow:none !important; margin:0 !important; border-radius:0 !important; }
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',Arial,sans-serif; background:#eee; color:#1a1a18; font-size:13px; line-height:1.6; padding:20px; }
+  .btn-print { display:block; margin:0 auto 16px; padding:9px 26px; background:#534AB7; color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; }
+
+  .page { background:#fff; width:720px; margin:0 auto; border-radius:6px; box-shadow:0 2px 16px #0002; overflow:hidden; }
+
+  .cover { background:#1a1a2e; padding:36px 44px 30px; color:#fff; }
+  .cover-tag { font-size:10px; font-weight:700; letter-spacing:2px; color:#AFA9EC; text-transform:uppercase; margin-bottom:12px; }
+  .cover-title { font-size:24px; font-weight:700; margin-bottom:6px; }
+  .cover-title span { color:#AFA9EC; }
+  .cover-sub { font-size:12px; color:#bbb; }
+  .stripe { height:3px; background:linear-gradient(90deg,#534AB7,#1D9E75,#EF9F27); }
+
+  .pad { padding:30px 44px 36px; }
+
+  .kpi-row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:24px; }
+  .kpi { border:1px solid #e2e0d8; border-radius:8px; padding:12px 14px; }
+  .kpi.hl { border-color:#534AB7; background:#EEEDFE; }
+  .kpi-label { font-size:10px; color:#888; margin-bottom:3px; }
+  .kpi-val { font-size:19px; font-weight:700; color:#1a1a18; }
+  .kpi.hl .kpi-val { color:#3C3489; }
+  .kpi-sub { font-size:10px; color:#aaa; margin-top:2px; }
+
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  thead tr { background:#f5f5f2; }
+  th { font-size:10px; font-weight:700; color:#888; text-transform:uppercase; letter-spacing:.5px; padding:8px 12px; text-align:left; border-bottom:2px solid #e2e0d8; }
+  td { padding:10px 12px; border-bottom:1px solid #f0ede6; vertical-align:top; }
+  .td-r { text-align:right; font-weight:700; white-space:nowrap; }
+  .td-m { font-size:11px; color:#999; margin-top:2px; }
+  .tr-unico td { background:#f5f5f2; font-weight:700; font-size:10px; color:#534AB7; text-transform:uppercase; letter-spacing:.5px; padding:6px 12px; border-bottom:none; border-top:2px solid #e2e0d8; }
+  .tr-total td { background:#EEEDFE; font-weight:700; color:#3C3489; font-size:13px; border-top:2px solid #AFA9EC; border-bottom:none; }
+  .tr-grand td { background:#1a1a2e; color:#fff; font-weight:700; font-size:14px; border:none; }
+
+  .nota { font-size:11px; color:#888; margin-top:16px; padding-top:12px; border-top:1px solid #f0ede6; }
+  .nota strong { color:#555; }
+
+  .footer { background:#f5f5f2; border-top:1px solid #e2e0d8; padding:10px 44px; display:flex; justify-content:space-between; font-size:10px; color:#aaa; }
+</style>
+</head>
+<body>
+
+<button class="btn-print no-print" onclick="window.print()">Guardar como PDF</button>
+
+<div class="page">
+  <div class="cover">
+    <p class="cover-tag">Propuesta de infraestructura tecnológica</p>
+    <p class="cover-title">Costos mensuales variables<br><span>Sistema Courier — App Android</span></p>
+    <p class="cover-sub">Servicios contratados y pagados directamente por la empresa a cada proveedor.</p>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="pad">
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <p class="kpi-label">Pago único inicial</p>
+        <p class="kpi-val">$25 (S/ 96)</p>
+        <p class="kpi-sub">Google Play Console — una sola vez</p>
+      </div>
+      <div class="kpi">
+        <p class="kpi-label">Costo fijo mensual</p>
+        <p class="kpi-val">S/ 0</p>
+        <p class="kpi-sub">Todos los servicios base son gratuitos</p>
+      </div>
+      <div class="kpi hl">
+        <p class="kpi-label">Costo variable mensual estimado</p>
+        <p class="kpi-val">S/ 0 – S/ 185</p>
+        <p class="kpi-sub">Solo si supera los límites gratuitos</p>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28%">Servicio</th>
+          <th style="width:22%">Proveedor</th>
+          <th style="width:30%">Uso en el sistema</th>
+          <th style="width:20%;text-align:right">Costo / mes</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <tr class="tr-unico"><td colspan="4">Pago único — solo al inicio</td></tr>
+        <tr>
+          <td>
+            <strong>Google Play Console</strong>
+            <p class="td-m">Cuenta de desarrollador Android</p>
+          </td>
+          <td>Google</td>
+          <td>Publicar app motorizado y app cliente en Play Store. Pago único, sin renovación.</td>
+          <td class="td-r">$25<br><span style="font-size:10px;font-weight:400;color:#888">~S/ 96 — único</span></td>
+        </tr>
+
+        <tr class="tr-unico"><td colspan="4">Costos variables mensuales — según uso real</td></tr>
+
+        <tr>
+          <td>
+            <strong>Google Maps SDK Android</strong>
+            <p class="td-m">Visualización del mapa en la app</p>
+          </td>
+          <td>Google</td>
+          <td>Muestra el mapa y el pin del motorizado en tiempo real. Incluido en el crédito gratuito de $200 USD/mes de Google.</td>
+          <td class="td-r">S/ 0</td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Google Maps Platform</strong>
+            <p class="td-m">API web para backoffice</p>
+          </td>
+          <td>Google</td>
+          <td>Vista del mapa en el panel web. Google otorga $200 USD de crédito mensual gratuito. Solo se factura si se supera ese crédito con alto volumen de pedidos.</td>
+          <td class="td-r">S/ 0 – S/ 185<br><span style="font-size:10px;font-weight:400;color:#888">según volumen</span></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Firebase Cloud Messaging</strong>
+            <p class="td-m">Notificaciones push</p>
+          </td>
+          <td>Google Firebase</td>
+          <td>Envío de notificaciones push a la app del motorizado y del cliente (pedido asignado, estado de entrega, alertas). Sin límite de mensajes.</td>
+          <td class="td-r">S/ 0<br><span style="font-size:10px;font-weight:400;color:#888">gratuito ilimitado</span></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>OSRM — cálculo de rutas y ETA</strong>
+            <p class="td-m">Motor de enrutamiento</p>
+          </td>
+          <td>Open Source<br>(self-hosted)</td>
+          <td>Calcula la ruta óptima del motorizado y el tiempo estimado de llegada (ETA) que ve el cliente. Se instala en el servidor del sistema sin costo adicional.</td>
+          <td class="td-r">S/ 0<br><span style="font-size:10px;font-weight:400;color:#888">incluido en servidor</span></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Resend — emails transaccionales</strong>
+            <p class="td-m">Correos automáticos del sistema</p>
+          </td>
+          <td>Resend</td>
+          <td>Envío de confirmaciones de pedido, alertas y notificaciones por correo electrónico al cliente. Gratuito hasta 3,000 emails por mes.</td>
+          <td class="td-r">S/ 0<br><span style="font-size:10px;font-weight:400;color:#888">hasta 3,000 emails/mes</span></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Izipay — comisión transaccional</strong>
+            <p class="td-m">Pasarela de pagos en línea</p>
+          </td>
+          <td>Izipay Perú</td>
+          <td>Procesamiento de pagos con tarjeta desde la app y la web. Sin costo fijo mensual. Se cobra únicamente un porcentaje por cada transacción exitosa.</td>
+          <td class="td-r">~3.5%<br><span style="font-size:10px;font-weight:400;color:#888">por transacción</span></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Planes de datos móviles</strong>
+            <p class="td-m">SIM para motorizados</p>
+          </td>
+          <td>Bitel / Claro<br>plan corporativo</td>
+          <td>Cada motorizado necesita datos móviles para enviar su ubicación GPS en tiempo real. Plan corporativo de datos recomendado por costo y cobertura.</td>
+          <td class="td-r">S/ 25–35<br><span style="font-size:10px;font-weight:400;color:#888">por línea / mes</span></td>
+        </tr>
+
+        <tr class="tr-total">
+          <td colspan="3">Total mensual variable (sin contar líneas de datos de motorizados)</td>
+          <td class="td-r">S/ 0 – S/ 185</td>
+        </tr>
+        <tr class="tr-total">
+          <td colspan="3">Total líneas de datos (estimado 20 motorizados × S/ 30)</td>
+          <td class="td-r">~S/ 600 / mes</td>
+        </tr>
+        <tr class="tr-grand">
+          <td colspan="3">Total mensual estimado operación completa</td>
+          <td class="td-r">S/ 600 – S/ 785 / mes</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="nota">
+      <strong>Nota 1:</strong> Los servicios de Google (Maps, Firebase) se contratan con una cuenta Google corporativa a nombre de la empresa. El desarrollador no administra ni tiene acceso a la facturación.<br>
+      <strong>Nota 2:</strong> La comisión de Izipay (~3.5%) puede trasladarse al precio del servicio de envío para que no afecte el margen operativo.<br>
+      <strong>Nota 3:</strong> Los planes de datos de motorizados pueden negociarse como plan empresarial con Bitel o Claro para obtener mejor tarifa por volumen.
+    </p>
+
+  </div>
+
+  <div class="footer">
+    <span>Costos variables — Sistema Courier Android</span>
+    <span>Documento para presentación a gerencia</span>
+  </div>
+</div>
+
+</body>
+</html>
